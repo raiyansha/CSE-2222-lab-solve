@@ -1,0 +1,36 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    long long a, b;
+    cin >> a >> b;
+
+    vector<long long> path;
+    path.push_back(b);
+
+    // work backwards from b to a:
+    // undo "append 1" -> if b ends with digit 1, remove it (b = b / 10)
+    // undo "multiply by 2" -> if b is even, divide by 2
+    while (b > a) {
+        if (b % 10 == 1) {
+            b /= 10;
+        } else if (b % 2 == 0) {
+            b /= 2;
+        } else {
+            break; // no valid operation to undo
+        }
+        path.push_back(b);
+    }
+
+    if (b == a) {
+        cout << "YES\n";
+        cout << path.size() << "\n";
+        for (int i = (int)path.size() - 1; i >= 0; i--) {
+            cout << path[i] << " \n"[i == 0];
+        }
+    } else {
+        cout << "NO\n";
+    }
+
+    return 0;
+}

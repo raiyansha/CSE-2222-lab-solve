@@ -1,0 +1,45 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+    int maxVal = 0;
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+        if (arr[i] > maxVal)
+            maxVal = arr[i];
+    }
+
+    // Count array তৈরি করা (সব 0 দিয়ে শুরু)
+    vector<int> count(maxVal + 1, 0);
+
+    // প্রতিটি সংখ্যা কতবার এসেছে তা গণনা করা
+    for (int i = 0; i < n; i++) {
+        count[arr[i]]++;
+    }
+
+    // Count array অনুযায়ী সংখ্যাগুলো সাজানো
+    int index = 0;
+    for (int num = 0; num <= maxVal; num++) {
+        while (count[num] > 0) {
+            arr[index] = num;
+            index++;
+            count[num]--;
+        }
+    }
+
+    // ফলাফল প্রিন্ট করা
+    for (int i = 0; i < n; i++) {
+        cout << arr[i];
+        if (i != n - 1)
+            cout << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
